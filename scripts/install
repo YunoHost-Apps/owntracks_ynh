@@ -4,34 +4,14 @@ source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
-# INSTALL DEPENDENCIES
-#=================================================
-ynh_script_progression "Installing NodeJS..."
-
-ynh_nodejs_install
-
-#=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Setting up source files..."
 
-ynh_setup_source --dest_dir="$install_dir/source"
+ynh_setup_source --dest_dir="$install_dir/www"
 
 chmod -R o-rwx "$install_dir"
 chown -R "$app:www-data" "$install_dir"
-
-#=================================================
-# INSTALL OWNTRACKS
-#=================================================
-ynh_script_progression "Installing $app..."
-
-pushd "$install_dir/source"
-    ynh_hide_warnings ynh_exec_as_app npm install
-    ynh_hide_warnings ynh_exec_as_app NODE_ENV=production npm run build
-popd
-
-mv "$install_dir/source/dist" "$install_dir/www"
-ynh_safe_rm "$install_dir/source"
 
 #=================================================
 # ADD A CONFIGURATION
@@ -39,6 +19,7 @@ ynh_safe_rm "$install_dir/source"
 ynh_script_progression "Adding configuration files..."
 
 ynh_config_add --template="config.example.js" --destination="$install_dir/www/config/config.js"
+_expose_config_js
 
 ynh_config_add --template="env" --destination="$install_dir/.env"
 
