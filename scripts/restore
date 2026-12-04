@@ -11,6 +11,13 @@ ynh_script_progression "Restoring the app main directory..."
 ynh_restore "$install_dir"
 
 #=================================================
+# RESTORE THE DATA DIR
+#=================================================
+ynh_script_progression "Restoring the app data directory..."
+
+ynh_restore "$data_dir"
+
+#=================================================
 # RESTORE SYSTEM CONFIGURATIONS
 #=================================================
 ynh_script_progression "Restoring system configurations related to $app..."
