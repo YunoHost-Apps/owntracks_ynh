@@ -7,7 +7,7 @@ name = "OwnTracks"
 description.en = "Keep track of your location history"
 description.fr = "Gérez votre historique de géolocalisation"
 
-version = "2.15.3~ynh2"
+version = "2.15.3~ynh3"
 
 maintainers = ["tituspijean"]
 
@@ -19,7 +19,7 @@ code = "https://github.com/owntracks/frontend"
 [integration]
 yunohost = ">= 12.0.9"
 helpers_version = "2.1"
-architectures = ["amd64", "arm64", "armhf"]
+architectures = ["amd64", "arm64"]
 multi_instance = true
 
 ldap = false
@@ -54,11 +54,12 @@ ram.runtime = "50M"
 [resources]
 
     [resources.sources.main]
-    url = "https://github.com/owntracks/frontend/archive/refs/tags/v2.15.3.tar.gz"
-    sha256 = "7ceaaf15dda4a614a94c94e20104a94d422020466ebbeb1ac21d573c26acd9f2"
+    url = "https://github.com/owntracks/frontend/releases/download/v2.15.3/v2.15.3-dist.zip"
+    sha256 = "005cfd0146426f581cd555b44e0a17d1d08c7dfcc43af72ce01852f48ea25387"
+    in_subdir = true
 
     autoupdate.strategy = "latest_github_release"
-    autoupdate.asset = "tarball"
+    autoupdate.asset = '^v.+-dist\.zip$'
 
     [resources.system_user]
 

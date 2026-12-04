@@ -10,6 +10,12 @@ ynh_script_progression "Restoring the app main directory..."
 
 ynh_restore "$install_dir"
 
+# ynh_config_add creates files owned by $app with 0600 permissions,
+# which nginx cannot read (403). Expose the restored frontend config.
+if [ -f "$install_dir/www/config/config.js" ]; then
+    _expose_config_js
+fi
+
 #=================================================
 # RESTORE SYSTEM CONFIGURATIONS
 #=================================================
@@ -20,6 +26,8 @@ ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 ynh_restore "/etc/systemd/system/$app.service"
 systemctl unmask "$app.service" --quiet
 systemctl enable "$app.service" --quiet
+
+mkdir -p "/var/log/$app/"
 
 yunohost service add "$app" --description="Owntracks recorder" --log="/var/log/$app/$app.log"
 

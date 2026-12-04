@@ -4,36 +4,14 @@ source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
-# INSTALL DEPENDENCIES
-#=================================================
-ynh_script_progression "Updating NodeJS..."
-
-ynh_nodejs_install
-
-#=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir/source" --full_replace
+ynh_setup_source --dest_dir="$install_dir/www" --full_replace
 
 chmod -R o-rwx "$install_dir"
 chown -R "$app:www-data" "$install_dir"
-
-#=================================================
-# INSTALL THE LOUNGE
-#=================================================
-ynh_script_progression "Installing $app..."
-
-ynh_safe_rm "$install_dir/www"
-
-pushd "$install_dir/source"
-    ynh_hide_warnings ynh_exec_as_app npm install
-    ynh_hide_warnings ynh_exec_as_app NODE_ENV=production npm run build
-popd
-
-mv "$install_dir/source/dist" "$install_dir/www"
-ynh_safe_rm "$install_dir/source"
 
 #=================================================
 # ADD A CONFIGURATION
@@ -41,13 +19,14 @@ ynh_safe_rm "$install_dir/source"
 ynh_script_progression "Adding configuration files..."
 
 ynh_config_add --template="config.example.js" --destination="$install_dir/www/config/config.js"
+_expose_config_js
 
 ynh_config_add --template="env" --destination="$install_dir/.env"
 
 #=================================================
-# NGINX CONFIGURATION
+# SYSTEM CONFIGURATION
 #=================================================
-ynh_script_progression "Upgrading NGINX web server configuration..."
+ynh_script_progression "Upgrading system configurations related to $app..."
 
 ynh_config_add_systemd
 
@@ -56,6 +35,13 @@ mkdir -p "/var/log/$app/"
 yunohost service add "$app" --description="Owntracks recorder" --log="/var/log/$app/$app.log"
 
 ynh_config_add_nginx
+
+#=================================================
+# RESTART SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Restarting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="restart"
 
 #=================================================
 # END OF SCRIPT

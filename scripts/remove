@@ -10,8 +10,6 @@ ynh_script_progression "Removing system configurations related to $app..."
 
 ynh_config_remove_nginx
 
-ynh_nodejs_remove
-
 ynh_systemctl --service="$app" --action="stop"
 yunohost service remove "$app"
 

@@ -2,10 +2,10 @@
 window.owntracks = window.owntracks || {};
 window.owntracks.config = {
     api: {
-        baseUrl: "https://__DOMAIN__/__PATH__/recorder/",
+        baseUrl: "https://__DOMAIN____PATH__/recorder/",
     },
     router: {
-        basePath: "/__PATH__",
+        basePath: "__PATH__",
     },
     selectedUser: "__APP__",
 };
